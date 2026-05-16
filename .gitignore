@@ -1,0 +1,19 @@
+# 秘密情報（絶対にコミットしない）
+.env
+.env.*
+!.env.example
+*.pem
+id_rsa*
+*.key
+
+# 依存・ビルド成果物
+node_modules/
+dist/
+build/
+.next/
+__pycache__/
+.venv/
+
+# Claude / OS
+.claude/settings.local.json
+.DS_Store

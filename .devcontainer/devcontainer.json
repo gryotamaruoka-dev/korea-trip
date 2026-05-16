@@ -1,0 +1,69 @@
+{
+  // Claude Code Secure Sandbox
+  // - 隔離: ホスト macOS から完全分離されたコンテナ内でのみ Claude Code が動く
+  // - 非 root: --dangerously-skip-permissions は root 起動を拒否するため vscode ユーザーで実行
+  // - 認証永続化: named volume で再ビルド後もログイン不要
+  // - ネットワーク: postStartCommand の init-firewall.sh で送信先を allowlist 制限
+  "name": "Claude Code Secure Sandbox",
+
+  "build": {
+    "dockerfile": "Dockerfile",
+    "args": {
+      // ホストの TZ を引き継ぎ、なければ Asia/Tokyo
+      "TZ": "${localEnv:TZ:Asia/Tokyo}"
+    }
+  },
+
+  // Claude Code は Anthropic 公式 feature 経由でインストール (バージョンタグはインストーラ版で CLI 版ではない)
+  "features": {
+    "ghcr.io/anthropics/devcontainer-features/claude-code:1.0": {}
+  },
+
+  // iptables / ipset によるコンテナ内ファイアウォールに必要な capability のみ追加 (--privileged は使わない)
+  "runArgs": ["--cap-add=NET_ADMIN", "--cap-add=NET_RAW"],
+
+  // 非 root 固定。--dangerously-skip-permissions の前提条件
+  "containerUser": "vscode",
+  "remoteUser": "vscode",
+
+  "containerEnv": {
+    "CLAUDE_CONFIG_DIR": "/home/vscode/.claude",
+    // feature が入れた版で固定 (バージョン固定したい運用)。更新方法は README 参照
+    "DISABLE_AUTOUPDATER": "1",
+    // 誤って Git 認証情報を対話入力させない
+    "GIT_TERMINAL_PROMPT": "0",
+    // 非必須トラフィック (テレメトリ等) を抑制し、egress を最小化
+    "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
+    "DISABLE_TELEMETRY": "1",
+    "DISABLE_ERROR_REPORTING": "1",
+    "NODE_OPTIONS": "--max-old-space-size=4096"
+  },
+
+  // 認証と履歴を named volume で永続化 (再ビルドしても残る)。
+  // ${devcontainerId} を付けず固定名にしているのは「全プロジェクト共通の固定基盤」で
+  // プロジェクトごとの再ログインを避けるため (README のトレードオフ参照)。
+  "mounts": [
+    "source=claude-code-config,target=/home/vscode/.claude,type=volume",
+    "source=claude-code-data,target=/home/vscode/.local/share/claude,type=volume"
+  ],
+
+  // ホストの個人情報・認証情報は一切渡さない。
+  // 開いているプロジェクトフォルダのみを /workspace に bind mount する。
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind,consistency=delegated",
+  "workspaceFolder": "/workspace",
+
+  // iptables ルールはコンテナ再起動で消えるため postCreate ではなく postStart で毎回適用する。
+  // waitFor でファイアウォール適用完了までコンテナ利用開始を待たせる (無防備な空きを作らない)。
+  "postStartCommand": "sudo /usr/local/bin/sandbox-firewall.sh",
+  "waitFor": "postStartCommand",
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "anthropic.claude-code",
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode"
+      ]
+    }
+  }
+}

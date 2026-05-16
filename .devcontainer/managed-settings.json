@@ -1,0 +1,36 @@
+{
+  "//": "コンテナレベルの最高優先ポリシー (/etc/claude-code/managed-settings.json)。",
+  "//2": "bypass / --dangerously-skip-permissions でも、ここの deny はユーザー設定で上書き不可。",
+  "//3": "egress 制御の本体は init-firewall.sh。これは多層防御の内側レイヤ (秘匿情報の読み出し・システム破壊の抑止)。",
+
+  "env": {
+    "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
+    "DISABLE_TELEMETRY": "1",
+    "DISABLE_ERROR_REPORTING": "1"
+  },
+
+  "permissions": {
+    "deny": [
+      "Read(./.env)",
+      "Read(./**/.env)",
+      "Read(./**/.env.*)",
+      "Read(./**/*.pem)",
+      "Read(./**/id_rsa*)",
+      "Read(//home/vscode/.claude/**)",
+      "Read(//home/vscode/.ssh/**)",
+      "Read(//home/vscode/.aws/**)",
+      "Read(//home/vscode/.config/gcloud/**)",
+      "Write(//etc/**)",
+      "Write(//usr/**)",
+      "Write(//home/vscode/.claude/**)",
+      "Write(//home/vscode/.ssh/**)",
+      "Bash(sudo:*)",
+      "Bash(chattr:*)",
+      "Bash(iptables:*)",
+      "Bash(ipset:*)",
+      "Bash(curl:*://* | sh)",
+      "Bash(curl:*://* | bash)",
+      "Bash(wget:*://* | sh)"
+    ]
+  }
+}
