@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>旅のしおり｜ソウル 3泊4日</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Yomogi&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --paper:#f4ede0;
+    --paper-2:#efe6d6;
+    --paper-card:#fbf6ec;
+    --ink:#473d31;
+    --ink-soft:#6e6253;
+    --line:#d8cbb4;
+    --terra:#bf6f4e;
+    --sage:#7e8c6a;
+    --tape:rgba(190,151,98,.35);
+    --shadow:0 14px 34px -20px rgba(71,61,49,.55);
+    --serif:"Klee One",serif;
+    --hand:"Yomogi",cursive;
+    --body:"Zen Kaku Gothic New",sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:var(--body);
+    color:var(--ink);
+    background-color:#ece2d0;
+    background-image:
+      radial-gradient(circle at 20% 18%, rgba(255,255,255,.5), transparent 45%),
+      radial-gradient(circle at 80% 70%, rgba(190,111,78,.05), transparent 50%);
+    line-height:1.85;
+    -webkit-font-smoothing:antialiased;
+  }
+  .sheet{
+    max-width:880px;
+    margin:0 auto;
+    background:var(--paper);
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 31px, rgba(120,108,90,.05) 31px, rgba(120,108,90,.05) 32px);
+    box-shadow:var(--shadow);
+    position:relative;
+    overflow:hidden;
+  }
+
+  /* ---------- nav ---------- */
+  nav{
+    position:sticky;top:0;z-index:40;
+    display:flex;gap:4px;align-items:center;
+    flex-wrap:wrap;
+    padding:10px 16px;
+    background:rgba(244,237,224,.86);
+    backdrop-filter:blur(8px);
+    border-bottom:1px dashed var(--line);
+  }
+  nav .brand{font-family:var(--hand);font-size:15px;color:var(--terra);margin-right:auto;letter-spacing:.04em;}
+  nav a{
+    font-size:12.5px;color:var(--ink-soft);text-decoration:none;
+    padding:5px 9px;border-radius:20px;white-space:nowrap;transition:.18s;
+  }
+  nav a:hover{background:var(--tape);color:var(--ink);}
+
+  /* ---------- cover ---------- */
+  .cover{
+    position:relative;
+    padding:64px 32px 72px;
+    text-align:center;
+    border-bottom:2px solid var(--ink);
+  }
+  .cover .kicker{font-family:var(--hand);color:var(--terra);font-size:16px;letter-spacing:.1em;}
+  .cover h1{
+    font-family:var(--serif);font-weight:600;
+    font-size:clamp(44px,9vw,86px);
+    line-height:1.1;margin:8px 0 2px;letter-spacing:.02em;
+  }
+  .cover .sub{font-family:var(--hand);font-size:clamp(18px,3.4vw,26px);color:var(--ink-soft);}
+  .cover .meta{
+    display:inline-flex;gap:18px;flex-wrap:wrap;justify-content:center;
+    margin-top:22px;font-size:13.5px;color:var(--ink-soft);
+  }
+  .cover .meta span{display:inline-flex;align-items:center;gap:6px;}
+  .cover .meta b{font-weight:700;color:var(--ink);}
+  .cover .hero{
+    margin-top:34px;border-radius:4px;overflow:hidden;
+    transform:rotate(-1.1deg);
+    box-shadow:0 18px 30px -22px rgba(71,61,49,.6);
+  }
+  .tape{
+    position:absolute;width:128px;height:34px;background:var(--tape);
+    box-shadow:0 2px 6px rgba(71,61,49,.12);
+  }
+  .tape.t1{top:34px;left:-22px;transform:rotate(-32deg);}
+  .tape.t2{top:48px;right:-26px;transform:rotate(34deg);}
+
+  /* placeholder image */
+  .ph{
+    position:relative;width:100%;background:#e7dcc8;
+    background-image:repeating-linear-gradient(45deg,rgba(120,108,90,.10) 0,rgba(120,108,90,.10) 2px,transparent 2px,transparent 11px);
+    display:flex;align-items:center;justify-content:center;
+    color:var(--ink-soft);font-family:"Courier New",monospace;font-size:11px;letter-spacing:.06em;
+    border:1px solid var(--line);
+  }
+  .ph::after{content:attr(data-label);padding:4px 8px;background:rgba(251,246,236,.78);border-radius:3px;}
+
+  /* ---------- sections ---------- */
+  section{padding:54px 32px;border-bottom:1px dashed var(--line);}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:26px;}
+  .sec-no{
+    font-family:var(--hand);font-size:13px;color:#fff;background:var(--terra);
+    width:34px;height:34px;flex:0 0 34px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;transform:rotate(-6deg);
+  }
+  .sec-head h2{font-family:var(--serif);font-weight:600;font-size:clamp(24px,5vw,34px);line-height:1.2;}
+  .sec-head .en{font-family:var(--hand);font-size:13px;color:var(--ink-soft);}
+
+  /* members */
+  .members{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px;}
+  .member{
+    background:var(--paper-card);border:1px solid var(--line);border-radius:6px;
+    padding:16px;text-align:center;box-shadow:var(--shadow);
+    transition:.2s;
+  }
+  .member:hover{transform:translateY(-4px) rotate(-.6deg);}
+  .member .avatar{width:74px;height:74px;border-radius:50%;margin:0 auto 12px;overflow:hidden;border:2px solid var(--line);}
+  .member .name{font-family:var(--serif);font-weight:600;font-size:18px;}
+  .member .role{font-family:var(--hand);font-size:12.5px;color:var(--terra);}
+  .member .note{font-size:12px;color:var(--ink-soft);margin-top:8px;}
+
+  /* schedule */
+  .days{display:flex;gap:8px;margin-bottom:22px;flex-wrap:wrap;}
+  .day-tab{
+    font-family:var(--hand);font-size:14px;padding:8px 18px;border-radius:24px;
+    border:1px solid var(--line);background:var(--paper-card);color:var(--ink-soft);cursor:pointer;transition:.18s;
+  }
+  .day-tab.active{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+  .timeline{position:relative;padding-left:28px;}
+  .timeline::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--line);}
+  .tl-item{position:relative;padding:0 0 24px;}
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-item::before{content:"";position:absolute;left:-25px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--terra);border:2px solid var(--paper);}
+  .tl-time{font-family:"Courier New",monospace;font-size:13px;color:var(--terra);font-weight:700;letter-spacing:.04em;}
+  .tl-title{font-family:var(--serif);font-weight:600;font-size:18px;margin:2px 0 3px;}
+  .tl-desc{font-size:13.5px;color:var(--ink-soft);}
+  .day-panel{display:none;}
+  .day-panel.active{display:block;animation:fade .3s ease;}
+  @keyframes fade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+
+  /* map */
+  .map-wrap{display:grid;grid-template-columns:1.4fr 1fr;gap:18px;align-items:start;}
+  .access-list{list-style:none;display:flex;flex-direction:column;gap:12px;}
+  .access-list li{padding-left:18px;position:relative;font-size:13.5px;color:var(--ink-soft);}
+  .access-list li::before{content:"";position:absolute;left:0;top:9px;width:7px;height:7px;border-radius:50%;background:var(--sage);}
+  .access-list b{color:var(--ink);font-family:var(--serif);}
+
+  /* budget */
+  .budget-grid{display:grid;grid-template-columns:1fr;gap:0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--paper-card);}
+  .budget-row{display:flex;justify-content:space-between;padding:13px 18px;border-bottom:1px dashed var(--line);font-size:14px;}
+  .budget-row:last-child{border-bottom:none;}
+  .budget-row .cat{display:flex;align-items:center;gap:10px;}
+  .budget-row .dot{width:10px;height:10px;border-radius:3px;}
+  .budget-row .amt{font-family:"Courier New",monospace;font-weight:700;}
+  .budget-total{background:var(--ink);color:var(--paper);}
+  .budget-total .amt{color:var(--paper);}
+  .budget-note{font-family:var(--hand);font-size:13px;color:var(--ink-soft);margin-top:12px;}
+
+  /* spots */
+  .spots{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px;}
+  .spot{background:var(--paper-card);border:1px solid var(--line);border-radius:6px;overflow:hidden;box-shadow:var(--shadow);transition:.2s;}
+  .spot:hover{transform:translateY(-4px);}
+  .spot .ph{height:130px;}
+  .spot .body{padding:14px 16px;}
+  .spot .cat-chip{font-family:var(--hand);font-size:11px;color:var(--terra);}
+  .spot h3{font-family:var(--serif);font-weight:600;font-size:18px;margin:2px 0 6px;}
+  .spot p{font-size:12.5px;color:var(--ink-soft);}
+  .spot .info{margin-top:10px;font-family:"Courier New",monospace;font-size:11px;color:var(--ink-soft);display:flex;flex-direction:column;gap:3px;}
+
+  /* packing */
+  .pack-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:26px;}
+  .pack-col h3{font-family:var(--serif);font-weight:600;font-size:18px;margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+  .pack-col h3 .swatch{width:14px;height:14px;border-radius:4px;}
+  .pack-list{list-style:none;display:flex;flex-direction:column;gap:4px;}
+  .pack-list li{margin:0;}
+  .pack-list label{display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:6px;cursor:pointer;font-size:14px;transition:.15s;}
+  .pack-list label:hover{background:var(--tape);}
+  .pack-list input{appearance:none;width:18px;height:18px;flex:0 0 18px;border:1.5px solid var(--ink-soft);border-radius:4px;position:relative;cursor:pointer;transition:.15s;}
+  .pack-list input:checked{background:var(--sage);border-color:var(--sage);}
+  .pack-list input:checked::after{content:"✓";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;}
+  .pack-list input:checked + span{text-decoration:line-through;color:var(--ink-soft);}
+  .pack-progress{font-family:var(--hand);font-size:13px;color:var(--terra);margin-bottom:18px;}
+
+  /* footer */
+  footer{padding:40px 32px 56px;text-align:center;}
+  footer .stamp{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:108px;height:108px;border:2px dashed var(--terra);border-radius:50%;
+    color:var(--terra);font-family:var(--hand);font-size:15px;transform:rotate(-9deg);
+    line-height:1.3;margin-bottom:18px;
+  }
+  footer p{font-family:var(--hand);color:var(--ink-soft);font-size:14px;}
+
+  @media(max-width:640px){
+    section{padding:42px 20px;}
+    .cover{padding:48px 20px 56px;}
+    .map-wrap{grid-template-columns:1fr;}
+    nav{justify-content:center;}
+    nav .brand{width:100%;text-align:center;margin:0 0 4px;}
+  }
+
+  @media print{
+    body{background:#fff;}
+    .sheet{box-shadow:none;}
+    nav{display:none;}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <nav>
+    <span class="brand">ソウルの旅 ✦ 3泊4日</span>
+    <a href="#members">メンバー</a>
+    <a href="#schedule">日程</a>
+    <a href="#map">地図</a>
+    <a href="#budget">予算</a>
+    <a href="#spots">スポット</a>
+    <a href="#packing">持ち物</a>
+  </nav>
+
+  <!-- COVER -->
+  <header class="cover">
+    <span class="tape t1"></span>
+    <span class="tape t2"></span>
+    <p class="kicker">- TRAVEL NOTE -</p>
+    <h1>旅のしおり</h1>
+    <p class="sub">ソウル、はじめての韓国</p>
+    <div class="meta">
+      <span>📅 <b>2026.6.19 – 6.22</b></span>
+      <span>✈ <b>3泊4日</b></span>
+      <span>👥 <b>2人旅</b></span>
+    </div>
+    <div class="ph hero" data-label="COVER PHOTO ─ ソウルの風景写真をドロップ" style="height:240px;"></div>
+  </header>
+
+  <!-- MEMBERS -->
+  <section id="members">
+    <div class="sec-head"><span class="sec-no">01</span><div><h2>旅の仲間</h2><span class="en">members</span></div></div>
+    <div class="members">
+      <div class="member">
+        <div class="avatar ph" data-label="photo"></div>
+        <div class="name">丸岡</div>
+        <div class="role">幹事 / 計画担当</div>
+        <p class="note">韓国料理大好き。旅行計画に熱が入る。</p>
+      </div>
+      <div class="member">
+        <div class="avatar ph" data-label="photo"></div>
+        <div class="name">田中</div>
+        <div class="role">同行者 / 食担当</div>
+        <p class="note">韓国ドラマ好き。ショッピングとグルメが楽しみ。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCHEDULE -->
+  <section id="schedule">
+    <div class="sec-head"><span class="sec-no">02</span><div><h2>タイムスケジュール</h2><span class="en">schedule</span></div></div>
+    <div class="days">
+      <button class="day-tab active" data-day="0">DAY 1 ・ 6/19</button>
+      <button class="day-tab" data-day="1">DAY 2 ・ 6/20</button>
+      <button class="day-tab" data-day="2">DAY 3 ・ 6/21</button>
+      <button class="day-tab" data-day="3">DAY 4 ・ 6/22</button>
+    </div>
+
+    <div class="day-panel active" data-day="0">
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-time">11:00</div><div class="tl-title">仁川国際空港 到着</div><div class="tl-desc">AREX（空港鉄道）でソウル駅へ。約43分。T-moneyカードも空港で購入。</div></div>
+        <div class="tl-item"><div class="tl-time">13:00</div><div class="tl-title">ホテル チェックイン（明洞エリア）</div><div class="tl-desc">荷物を預けて身軽に。地下鉄4号線 明洞駅徒歩圏内。</div></div>
+        <div class="tl-item"><div class="tl-time">14:30</div><div class="tl-title">明洞 散策・ランチ</div><div class="tl-desc">コスメショップと屋台が集まる定番エリアを堪能。チヂミや屋台グルメ。</div></div>
+        <div class="tl-item"><div class="tl-time">17:00</div><div class="tl-title">南山タワー（Nソウルタワー）</div><div class="tl-desc">ケーブルカーか徒歩で展望台へ。夕暮れの景色が最高。</div></div>
+        <div class="tl-item"><div class="tl-time">19:30</div><div class="tl-title">夕食（明洞周辺）</div><div class="tl-desc">サムギョプサルかチーズタッカルビで韓国初夜飯！</div></div>
+      </div>
+    </div>
+
+    <div class="day-panel" data-day="1">
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-time">09:00</div><div class="tl-title">景福宮</div><div class="tl-desc">地下鉄3号線 景福宮駅。衛兵交代式は10時・14時。韓服レンタルもあり。</div></div>
+        <div class="tl-item"><div class="tl-time">11:00</div><div class="tl-title">北村韓屋村</div><div class="tl-desc">伝統的な韓屋が残る路地。早朝〜午前が静かでおすすめ。</div></div>
+        <div class="tl-item"><div class="tl-time">13:00</div><div class="tl-title">ランチ（三清洞カフェエリア）</div><div class="tl-desc">おしゃれなカフェと韓食が集まるエリア。スンドゥブやビビンバが人気。</div></div>
+        <div class="tl-item"><div class="tl-time">15:00</div><div class="tl-title">仁寺洞 散策</div><div class="tl-desc">伝統工芸・茶房・ギャラリーが並ぶ。韓国土産探しに最適。</div></div>
+        <div class="tl-item"><div class="tl-time">17:30</div><div class="tl-title">東大門デザインプラザ（DDP）</div><div class="tl-desc">地下鉄2/4/5号線 東大門歴史文化公園駅。夜はライトアップが幻想的。</div></div>
+        <div class="tl-item"><div class="tl-time">20:00</div><div class="tl-title">夕食（東大門エリア）</div><div class="tl-desc">24時間営業の焼肉・豚足・スンドゥブがずらり。</div></div>
+      </div>
+    </div>
+
+    <div class="day-panel" data-day="2">
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-time">10:00</div><div class="tl-title">弘大（ホンデ）カフェ・ショッピング</div><div class="tl-desc">地下鉄2号線 弘大入口駅。若者文化の発信地。コスメ・ストリートファッションが充実。</div></div>
+        <div class="tl-item"><div class="tl-time">13:00</div><div class="tl-title">ランチ（弘大）</div><div class="tl-desc">フライドチキン・辛ラーメン・デザートカフェをはしご。</div></div>
+        <div class="tl-item"><div class="tl-time">15:00</div><div class="tl-title">延南洞 散策</div><div class="tl-desc">弘大隣の路地。おしゃれな雑貨店・カフェが集まる穴場エリア。</div></div>
+        <div class="tl-item"><div class="tl-time">17:00</div><div class="tl-title">汝矣島漢江公園</div><div class="tl-desc">バスかタクシーで。コンビニラーメンとチキンを買って川べりでピクニック。</div></div>
+        <div class="tl-item"><div class="tl-time">20:00</div><div class="tl-title">夕食・夜景</div><div class="tl-desc">最後の夜は夜景の見えるお店でちょっとおしゃれに。</div></div>
+      </div>
+    </div>
+
+    <div class="day-panel" data-day="3">
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-time">09:00</div><div class="tl-title">ホテル チェックアウト</div><div class="tl-desc">荷物をまとめて明洞エリアを最後に散歩。</div></div>
+        <div class="tl-item"><div class="tl-time">09:30</div><div class="tl-title">免税店・最後の買い物（明洞）</div><div class="tl-desc">明洞の免税店で最終お土産。キムチ・ノリ・コスメをゲット。</div></div>
+        <div class="tl-item"><div class="tl-time">12:00</div><div class="tl-title">ソウル駅 → AREX で仁川国際空港へ</div><div class="tl-desc">直通 約43分。乗り遅れ注意。余裕を持って出発。</div></div>
+        <div class="tl-item"><div class="tl-time">13:00</div><div class="tl-title">仁川空港 到着・搭乗手続き</div><div class="tl-desc">2時間以上前に到着が安心。免税範囲（20万円以内）をチェック。</div></div>
+        <div class="tl-item"><div class="tl-time">16:00</div><div class="tl-title">フライト出発（目安）</div><div class="tl-desc">おつかれさま！また来ようね、ソウル。</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAP -->
+  <section id="map">
+    <div class="sec-head"><span class="sec-no">03</span><div><h2>地図とアクセス</h2><span class="en">map &amp; access</span></div></div>
+    <div class="map-wrap">
+      <div class="ph" data-label="MAP ─ ソウル市内地図をドロップ" style="height:280px;border-radius:6px;"></div>
+      <ul class="access-list">
+        <li><b>仁川空港 → ソウル市内</b><br>AREX（空港鉄道）直通 約43分 / ソウル駅経由</li>
+        <li><b>市内移動</b><br>T-moneyカード（空港・コンビニで購入）が便利。地下鉄・バス共通。</li>
+        <li><b>宿泊エリア</b><br>明洞・弘大・東大門が観光のベースに最適</li>
+        <li><b>通貨・両替</b><br>1,000 KRW ≒ 110円。明洞の換金所がレート高め。</li>
+        <li><b>緊急連絡先</b><br>在韓日本大使館 <a href="tel:+82221705200" style="color:var(--terra);text-decoration:none;">+82-2-2170-5200</a><br>警察 <a href="tel:112" style="color:var(--terra);text-decoration:none;">112</a> ／ 救急 <a href="tel:119" style="color:var(--terra);text-decoration:none;">119</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- BUDGET -->
+  <section id="budget">
+    <div class="sec-head"><span class="sec-no">04</span><div><h2>予算メモ</h2><span class="en">budget</span></div></div>
+    <div class="budget-grid">
+      <div class="budget-row"><span class="cat"><span class="dot" style="background:var(--terra)"></span>航空券（往復）</span><span class="amt">¥50,000</span></div>
+      <div class="budget-row"><span class="cat"><span class="dot" style="background:var(--sage)"></span>宿泊（3泊・1人）</span><span class="amt">¥30,000</span></div>
+      <div class="budget-row"><span class="cat"><span class="dot" style="background:#c9a24b"></span>食事（4日分）</span><span class="amt">¥20,000</span></div>
+      <div class="budget-row"><span class="cat"><span class="dot" style="background:#5f9ea0"></span>交通費（現地）</span><span class="amt">¥5,000</span></div>
+      <div class="budget-row"><span class="cat"><span class="dot" style="background:#8a7bb0"></span>観光・入場料</span><span class="amt">¥8,000</span></div>
+      <div class="budget-row"><span class="cat"><span class="dot" style="background:#c47b6a"></span>ショッピング</span><span class="amt">¥30,000</span></div>
+      <div class="budget-row"><span class="cat"><span class="dot" style="background:#a0a08a"></span>予備費</span><span class="amt">¥10,000</span></div>
+      <div class="budget-row budget-total"><span class="cat">合計（1人あたり）</span><span class="amt">¥153,000</span></div>
+    </div>
+    <p class="budget-note">＊ ショッピング予算は当日払い。クレジットカード持参で。ウォン現金も3〜5万分は準備を。</p>
+  </section>
+
+  <!-- SPOTS -->
+  <section id="spots">
+    <div class="sec-head"><span class="sec-no">05</span><div><h2>お店・観光スポット</h2><span class="en">spots</span></div></div>
+    <div class="spots">
+      <div class="spot"><div class="ph" data-label="photo"></div><div class="body"><span class="cat-chip">⛩ 観光</span><h3>景福宮</h3><p>朝鮮王朝の正宮。広大な宮殿と庭園。衛兵交代式が人気。</p><div class="info"><span>OPEN  9:00–17:00</span><span>入場  ¥300〜</span></div></div></div>
+      <div class="spot"><div class="ph" data-label="photo"></div><div class="body"><span class="cat-chip">🗼 展望</span><h3>Nソウルタワー</h3><p>南山のランドマーク。ソウルの夜景が一望できる人気スポット。</p><div class="info"><span>OPEN  10:00–23:00</span><span>入場  ¥1,500〜</span></div></div></div>
+      <div class="spot"><div class="ph" data-label="photo"></div><div class="body"><span class="cat-chip">🛍 ショッピング</span><h3>明洞</h3><p>コスメ・ファッション・屋台グルメの聖地。24時間賑やか。</p><div class="info"><span>OPEN  各店舗による</span><span>入場  無料</span></div></div></div>
+      <div class="spot"><div class="ph" data-label="photo"></div><div class="body"><span class="cat-chip">🎨 カルチャー</span><h3>弘大（ホンデ）</h3><p>若者文化・カフェ・ストリートファッションの集積地。</p><div class="info"><span>OPEN  各店舗による</span><span>入場  無料</span></div></div></div>
+      <div class="spot"><div class="ph" data-label="photo"></div><div class="body"><span class="cat-chip">🏘 歴史</span><h3>北村韓屋村</h3><p>伝統的な韓屋が残る路地。早朝は人が少なくて最高。</p><div class="info"><span>OPEN  24h</span><span>入場  無料</span></div></div></div>
+      <div class="spot"><div class="ph" data-label="photo"></div><div class="body"><span class="cat-chip">🌸 自然</span><h3>汝矣島漢江公園</h3><p>漢江沿いの大型公園。チキンとラーメンでピクニックが王道。</p><div class="info"><span>OPEN  24h</span><span>入場  無料</span></div></div></div>
+    </div>
+  </section>
+
+  <!-- PACKING -->
+  <section id="packing">
+    <div class="sec-head"><span class="sec-no">06</span><div><h2>持ち物チェック</h2><span class="en">packing</span></div></div>
+    <p class="pack-progress" id="packProgress">0 / 0 こんぽう完了！</p>
+    <div class="pack-grid" id="packGrid">
+      <div class="pack-col">
+        <h3><span class="swatch" style="background:var(--terra)"></span>書類・お金</h3>
+        <ul class="pack-list">
+          <li><label><input type="checkbox"><span>パスポート</span></label></li>
+          <li><label><input type="checkbox"><span>航空券（eチケット）</span></label></li>
+          <li><label><input type="checkbox"><span>ホテル予約確認書</span></label></li>
+          <li><label><input type="checkbox"><span>海外旅行保険証</span></label></li>
+          <li><label><input type="checkbox"><span>クレジットカード</span></label></li>
+          <li><label><input type="checkbox"><span>現金（円・ウォン）</span></label></li>
+          <li><label><input type="checkbox"><span>T-moneyカード</span></label></li>
+        </ul>
+      </div>
+      <div class="pack-col">
+        <h3><span class="swatch" style="background:var(--sage)"></span>衣類・日用品</h3>
+        <ul class="pack-list">
+          <li><label><input type="checkbox"><span>着替え4日分</span></label></li>
+          <li><label><input type="checkbox"><span>下着・靴下</span></label></li>
+          <li><label><input type="checkbox"><span>雨具（折りたたみ傘）</span></label></li>
+          <li><label><input type="checkbox"><span>日焼け止め</span></label></li>
+          <li><label><input type="checkbox"><span>常備薬</span></label></li>
+          <li><label><input type="checkbox"><span>歯ブラシセット</span></label></li>
+          <li><label><input type="checkbox"><span>化粧品</span></label></li>
+        </ul>
+      </div>
+      <div class="pack-col">
+        <h3><span class="swatch" style="background:#c9a24b"></span>電子機器</h3>
+        <ul class="pack-list">
+          <li><label><input type="checkbox"><span>スマートフォン</span></label></li>
+          <li><label><input type="checkbox"><span>充電器</span></label></li>
+          <li><label><input type="checkbox"><span>モバイルバッテリー</span></label></li>
+          <li><label><input type="checkbox"><span>変換プラグ（韓国: Cタイプ）</span></label></li>
+          <li><label><input type="checkbox"><span>イヤホン</span></label></li>
+        </ul>
+      </div>
+      <div class="pack-col">
+        <h3><span class="swatch" style="background:#8a7bb0"></span>その他</h3>
+        <ul class="pack-list">
+          <li><label><input type="checkbox"><span>ガイドブック</span></label></li>
+          <li><label><input type="checkbox"><span>エコバッグ</span></label></li>
+          <li><label><input type="checkbox"><span>マスク</span></label></li>
+          <li><label><input type="checkbox"><span>ウェットティッシュ</span></label></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="stamp">ソウルの旅<br>楽しんで！</div>
+    <p>― いってらっしゃい、よい旅を ―</p>
+  </footer>
+
+</div>
+
+<script>
+  // day tabs
+  document.querySelectorAll('.day-tab').forEach(tab=>{
+    tab.addEventListener('click',()=>{
+      const d=tab.dataset.day;
+      document.querySelectorAll('.day-tab').forEach(t=>t.classList.toggle('active',t===tab));
+      document.querySelectorAll('.day-panel').forEach(p=>p.classList.toggle('active',p.dataset.day===d));
+    });
+  });
+
+  // packing checklist + persistence
+  const KEY='korea-trip-pack';
+  const boxes=[...document.querySelectorAll('#packGrid input')];
+  const saved=JSON.parse(localStorage.getItem(KEY)||'{}');
+  function updateProgress(){
+    const done=boxes.filter(b=>b.checked).length;
+    document.getElementById('packProgress').textContent=`${done} / ${boxes.length} こんぽう完了！`;
+  }
+  boxes.forEach((b,i)=>{
+    if(saved[i])b.checked=true;
+    b.addEventListener('change',()=>{
+      const s=JSON.parse(localStorage.getItem(KEY)||'{}');
+      s[i]=b.checked;localStorage.setItem(KEY,JSON.stringify(s));
+      updateProgress();
+    });
+  });
+  updateProgress();
+</script>
+</body>
+</html>
